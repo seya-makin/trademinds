@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeMinds — AI Trading Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-logo">TradeMinds</div>
+
+      <div class="navbar-prompts">
+        <button
+          class="nav-chip quick-prompt"
+          data-prompt="Analyze BTC market sentiment"
+        >
+          BTC Sentiment
+        </button>
+        <button
+          class="nav-chip quick-prompt"
+          data-prompt="Calculate risk for EUR/USD trade with entry 1.0850, stop 1.0820, target 1.0910, account size 10000"
+        >
+          Risk Calculator
+        </button>
+        <button
+          class="nav-chip quick-prompt"
+          data-prompt="Generate a gold trading strategy for H4 timeframe in trending market"
+        >
+          Trade Strategy
+        </button>
+        <button
+          class="nav-chip quick-prompt"
+          data-prompt="Analyze technical levels for SPX500 at current price 5200"
+        >
+          Technical Levels
+        </button>
+      </div>
+
+      <div class="navbar-live" id="connection-status">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="live-text">Live</span>
+      </div>
+    </nav>
+
+    <main class="chat-main">
+      <div class="chat-scroll">
+        <div class="chat-container">
+          <div class="empty-state" id="empty-state">
+            <h1 class="empty-title">TradeMinds</h1>
+            <p class="empty-tagline">Your AI trading analyst. Ask anything.</p>
+            <div class="prompt-grid">
+              <button
+                class="prompt-card quick-prompt"
+                data-prompt="Analyze BTC market sentiment"
+              >
+                <span class="prompt-card-icon">◈</span>
+                <span class="prompt-card-title">BTC Sentiment</span>
+                <span class="prompt-card-desc">Market mood &amp; confidence</span>
+              </button>
+              <button
+                class="prompt-card quick-prompt"
+                data-prompt="Calculate risk for EUR/USD trade with entry 1.0850, stop 1.0820, target 1.0910, account size 10000"
+              >
+                <span class="prompt-card-icon">◎</span>
+                <span class="prompt-card-title">Risk Calculator</span>
+                <span class="prompt-card-desc">Position size &amp; R:R</span>
+              </button>
+              <button
+                class="prompt-card quick-prompt"
+                data-prompt="Generate a gold trading strategy for H4 timeframe in trending market"
+              >
+                <span class="prompt-card-icon">◇</span>
+                <span class="prompt-card-title">Trade Strategy</span>
+                <span class="prompt-card-desc">Entry, exit &amp; rules</span>
+              </button>
+              <button
+                class="prompt-card quick-prompt"
+                data-prompt="Analyze technical levels for SPX500 at current price 5200"
+              >
+                <span class="prompt-card-icon">▣</span>
+                <span class="prompt-card-title">Technical Levels</span>
+                <span class="prompt-card-desc">Support &amp; resistance</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="messages hidden" id="messages" aria-live="polite"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="input-footer">
+      <p class="analyzing-text hidden" id="analyzing-text">TradeMinds is analyzing...</p>
+      <form class="input-bar" id="chat-form">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Ask about markets, risk, strategies, or levels..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="send-btn">Send</button>
+      </form>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
